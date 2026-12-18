@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "1.5.0"
+  version: "1.6.0"
 
 package:
   name: aiounittest
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/a/aiounittest/aiounittest-${{ version }}.tar.gz
-  sha256: 3c20ab00909419749061a4cb1a2755f034d10c1f6455adb1f03d7c16dedce711
+  sha256: f5f11e026a7c261394ebb1351075e1bb662027454f5ad5846ec26b3ae4dd2856
 
 build:
   number: 0
