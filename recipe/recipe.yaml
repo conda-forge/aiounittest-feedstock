@@ -3,20 +3,21 @@ schema_version: 1
 
 context:
   version: "1.6.0"
+  python_check_max: "3.15"
 
 package:
   name: aiounittest
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/a/aiounittest/aiounittest-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/a/aiounittest/aiounittest-${{ version }}.tar.gz
   sha256: f5f11e026a7c261394ebb1351075e1bb662027454f5ad5846ec26b3ae4dd2856
 
 build:
   number: 0
   noarch: python
   script:
-    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check --check-build-dependencies
 
 requirements:
   host:
@@ -28,10 +29,17 @@ requirements:
     - wrapt
 
 tests:
+  - package_contents:
+      strict: true
+      site_packages:
+        - aiounittest/**
+        - aiounittest-${{ version }}.dist-info/**
   - python:
-      pip_check: true
-      python_version: ${{ python_min }}.*
       imports: aiounittest
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - ${{ python_check_max }}.*
   - files:
       source:
         - tests/
@@ -47,7 +55,8 @@ about:
   summary: Test asyncio code more easily.
   license: MIT
   license_file: LICENSE
-  homepage: https://github.com/kwarunek/aiounittest
+  homepage: https://pypi.org/project/aiounittest
+  repository: https://github.com/kwarunek/aiounittest
   description: |
     The aiounittest is a helper library to ease of your pain (and boilerplate),
     when writing a test of the asynchronous code (asyncio). You can test:

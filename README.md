@@ -3,11 +3,13 @@ About aiounittest-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/aiounittest-feedstock/blob/main/LICENSE.txt)
 
-Home: https://github.com/kwarunek/aiounittest
+Home: https://pypi.org/project/aiounittest
 
 Package license: MIT
 
 Summary: Test asyncio code more easily.
+
+Development: https://github.com/kwarunek/aiounittest
 
 The aiounittest is a helper library to ease of your pain (and boilerplate),
 when writing a test of the asynchronous code (asyncio). You can test:
